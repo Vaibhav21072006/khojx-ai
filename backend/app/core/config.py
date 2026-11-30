@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 from typing import Any, List, Union
 from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -40,6 +41,8 @@ class Settings(BaseSettings):
     @classmethod
     def assemble_db_connection(cls, v: Any) -> str:
         """Ensure correct async driver for PostgreSQL or SQLite."""
+        if os.environ.get("VERCEL"):
+            return "sqlite+aiosqlite:////tmp/nyayatrace.db"
         if not v or not isinstance(v, str):
             return "sqlite+aiosqlite:///./nyayatrace.db"
         url = v.strip()

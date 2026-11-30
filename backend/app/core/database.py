@@ -1,6 +1,7 @@
 """Async database engine and session setup supporting PostgreSQL and SQLite fallback."""
 from __future__ import annotations
 
+import asyncio
 import logging
 from typing import AsyncGenerator
 import sqlalchemy as sa
@@ -64,8 +65,29 @@ def _migrate_tables(sync_conn) -> None:
         logger.debug("Table column migration notice: %s", exc)
 
 
+_db_initialized = False
+_db_init_lock = asyncio.Lock()
+
+
+async def ensure_db_initialized() -> None:
+    """Guarantee database tables and seed dataset exist even in serverless environments."""
+    global _db_initialized
+    if not _db_initialized:
+        async with _db_init_lock:
+            if not _db_initialized:
+                await init_db()
+                try:
+                    from app.core.seed import seed_database_if_empty
+                    async with AsyncSessionLocal() as session:
+                        await seed_database_if_empty(session)
+                except Exception as seed_err:
+                    logger.warning("Automatic seed check: %s", seed_err)
+                _db_initialized = True
+
+
 async def get_db() -> AsyncGenerator[AsyncSession, None]:
     """Dependency that yields an async database session per request."""
+    await ensure_db_initialized()
     async with AsyncSessionLocal() as session:
         try:
             yield session

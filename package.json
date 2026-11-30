@@ -1,0 +1,12 @@
+{
+  "name": "nyayatrace-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NyayaTrace AI (Khoj AI) Digital Forensics Monorepo",
+  "scripts": {
+    "build": "npm --prefix frontend install && npm --prefix frontend run build",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev:backend": "cd backend && uvicorn app.main:app --reload",
+    "lint": "tsc --noEmit --project frontend"
+  }
+}

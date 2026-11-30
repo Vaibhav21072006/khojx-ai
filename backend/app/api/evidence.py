@@ -29,8 +29,12 @@ from app.services.nlp_engine import compute_risk_score, detect_patterns, extract
 logger = logging.getLogger("nyayatrace.api.evidence")
 router = APIRouter(prefix="/evidence", tags=["Evidence"])
 
-STORAGE_ROOT = os.path.abspath(
-    os.path.join(os.path.dirname(__file__), "..", "..", "storage", "evidence")
+STORAGE_ROOT = (
+    "/tmp/storage/evidence"
+    if os.environ.get("VERCEL")
+    else os.path.abspath(
+        os.path.join(os.path.dirname(__file__), "..", "..", "storage", "evidence")
+    )
 )
 
 
