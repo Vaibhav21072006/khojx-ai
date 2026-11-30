@@ -1,6 +1,19 @@
-# 🛡️ NyayaTrace AI (Khoj AI) — Digital Forensics Framework
+# 🛡️ KhojX AI (NyayaTrace AI) — Digital Forensics Framework
 
 An AI-powered digital forensics investigation framework designed for automated log ingestion, cryptographic integrity verification (Section 65B Indian Evidence Act compliant), NLP threat extraction, ML anomaly detection, interactive incident graph reconstruction, and Gemini-powered forensic analysis.
+
+---
+
+## 🚀 Instant Deployment on Vercel (Frontend + Backend)
+
+Both the React Vite frontend and FastAPI backend are pre-configured to deploy together as a single full-stack app on Vercel:
+
+1. Import your GitHub repository [**Vaibhav21072006/khojx-ai**](https://github.com/Vaibhav21072006/khojx-ai) on [Vercel](https://vercel.com/new).
+2. Under **Environment Variables**, add:
+   - `GEMINI_API_KEY`: Your Google Gemini API Key
+   - `SECRET_KEY`: A secure random secret string
+3. Click **Deploy**.
+4. Vercel automatically builds the Vite frontend and deploys the FastAPI backend as Serverless Functions via `vercel.json` and `api/index.py`.
 
 ---
 
