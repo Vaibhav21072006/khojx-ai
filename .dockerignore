@@ -1,0 +1,15 @@
+.git
+.github
+node_modules
+venv
+.venv
+*.db
+*.sqlite
+*.sqlite3
+backend/storage/evidence/*
+backend/storage/reports/*
+backend/.env
+frontend/.env
+*.log
+dist
+__pycache__
